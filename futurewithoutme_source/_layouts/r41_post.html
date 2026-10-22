@@ -1,0 +1,35 @@
+{%- include head.html -%}
+
+<script src='{{site.url}}/assets/shadowmark.js' defer></script>
+
+<div class="container_post">
+    {%- include top_small.html -%}
+    <h1>{{ page.title }}</h1>
+    <p><i>{{ page.subtitle }}</i></p>
+
+    {% capture my_include %}{% include_relative r41/part1.md %}{% endcapture %}
+    {{ my_include | markdownify }}
+
+</div>
+
+<div class="container_bigimg">
+    <img src='{{ site.url }}/assets/images/r41_ladija_deal_1.png'></img>
+</div>
+
+<div class="container_post">
+
+    {% capture my_include %}{% include_relative r41/part2.md %}{% endcapture %}
+    {{ my_include | markdownify }}
+
+</div>
+
+<div class="container_bigimg shadowmark">
+    <img src='{{ site.url }}/assets/images/r41_ladija_deal_2.png'></img>
+</div>
+
+<div class="container_post">
+
+    {% capture my_include %}{% include_relative r41/part3.md %}{% endcapture %}
+    {{ my_include | markdownify }}
+
+</div>

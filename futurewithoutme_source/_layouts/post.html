@@ -1,16 +1,50 @@
----
-layout: pages
----
+{%- include head.html -%}
 
-<div class="content post">
+{% if page.anshi_special %}
+<script src='{{site.url}}/assets/shadowmark.js' defer></script>
+
+<div class="container_post">
+    {%- include top_small.html -%}
     <h1>{{ page.title }}</h1>
     <p><i>{{ page.subtitle }}</i></p>
 
-    {%- comment -%}
-        See '/ofri' or '2019-03-07-whats-Kikofri.md'
-        for explanations.
-    {%- endcomment -%}
+    {% capture my_include %}{% include_relative r41/part1.md %}{% endcapture %}
+    {{ my_include | markdownify }}
+
+</div>
+
+<div class="container_bigimg">
+    <img src='{{ site.url }}/assets/images/r41_ladija_deal_1.png'></img>
+</div>
+
+<div class="container_post">
+
+    {% capture my_include %}{% include_relative r41/part2.md %}{% endcapture %}
+    {{ my_include | markdownify }}
+
+</div>
+
+<div class="container_bigimg shadowmark">
+    <img src='{{ site.url }}/assets/images/r41_ladija_deal_2.png'></img>
+</div>
+
+<div class="container_post">
+
+    {% capture my_include %}{% include_relative r41/part3.md %}{% endcapture %}
+    {{ my_include | markdownify }}
+    
+    {%- include foot.html -%}
+
+</div>
+{% else %}
+<div class="container_post">
+    {%- include top_small.html -%}
+    <h1>{{ page.title }}</h1>
+    <p><i>{{ page.subtitle }}</i></p>
 
     {{- content -}}
 
+    {%- include foot.html -%}
 </div>
+{% endif %}
+

@@ -26,6 +26,12 @@
 
 .ilyeoz { color: #e1e11c; }
 
+.anshi { color: #171f61; }
+
+.robin { color: #65ccfa; }
+
+.griever { color: #450069; }
+
 .onyxal { animation-duration: 10s; animation-name: onyxal_fade; animation-iteration-count: infinite; animation-direction: normal; animation-timing-function: linear; }
 
 blockquote > .onyxal { animation-delay: -5000ms; }
@@ -39,6 +45,8 @@ blockquote > .onyxal { animation-delay: -5000ms; }
 /* ====================== */
 .ei { display: inline-block; animation-duration: 10s; animation-name: eidolon-flash; animation-iteration-count: infinite; animation-direction: normal; animation-timing-function: linear; }
 
+.shadowed .ei { animation-name: dark-flash; }
+
 @keyframes eidolon-flash { 0%, 44%, 50%, 94%, 100% { color: inherit;
     translate: 0 0; }
   45% { color: white;
@@ -50,14 +58,34 @@ blockquote > .onyxal { animation-delay: -5000ms; }
   49% { color: inherit;
     translate: 0 -1px; } }
 
+@keyframes dark-flash { 0%, 44%, 50%, 94%, 100% { color: inherit;
+    translate: 0 0; }
+  45% { color: black;
+    translate: 0 3px; }
+  95% { color: black;
+    translate: 0 -3px; }
+  99% { color: inherit;
+    translate: 0 1px; }
+  49% { color: inherit;
+    translate: 0 -1px; } }
+
 /* ====================== */
 html { font-family: 'Gentium Basic', serif; font-size: 15pt; font-weight: normal; line-height: 125%; /*letter-spacing: 1px;*/ }
 
 body { color: black; background-color: #fbfbfb; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
 
+body.shadowed { color: #666; animation: enshroud 0.5s normal forwards ease-in-out; }
+
+@keyframes enshroud { from { background-color: #fbfbfb; }
+  to { background-color: black; } }
+
+.shadowed .container_post { background-color: #050505; }
+
 .container { max-width: 500px; margin: auto; text-align: center; }
 
-.container_post { max-width: 650px; padding-left: 8ch; padding-right: 8ch; padding-top: 4ch; padding-bottom: 4ch; border-left: 1px solid #e5e5e5; border-right: 1px solid #e5e5e5; background-color: white; margin: auto; }
+.container_post { max-width: 650px; padding-left: 8ch; padding-right: 8ch; padding-top: 4ch; padding-bottom: 4ch; border: 1px solid #e5e5e5; background-color: white; margin: auto; }
+
+.shadowed .container_post { border: 1px solid #222; }
 
 a { color: #664955; text-decoration: none; }
 
@@ -113,9 +141,13 @@ h2:has(+ time) { margin-bottom: 0px; }
 
 hr { border: 0; border-bottom: 5px solid #808080; margin-left: 30px; margin-right: 30px; margin-top: 2rem; margin-bottom: 2rem; }
 
+.shadowed hr { border-bottom: 5px solid #222; }
+
 strong { color: inherit; font-weight: 600; }
 
 blockquote { font-family: "Roboto Mono", monospace; font-size: 0.80rem; margin: 0.5rem 0 0.5rem 0; padding: 0.5rem 0 0.5rem 0; border: 1px solid #e5e5e5; border-left: 1ch solid #e5e5e5; }
+
+.shadowed blockquote { border: 1px solid #222; border-left: 1ch solid #222; }
 
 p:has(+ blockquote) { margin-bottom: 0; }
 
@@ -129,12 +161,18 @@ pre, code { background-color: #eeeeee; font-size: 0.8rem; font-family: 'RobotoMo
 
 pre { padding: 1rem 0.2rem; }
 
+.shadowed pre, .shadowed code { background-color: #111; }
+
 /* Formatting of the post description. */
 p.desc { font-size: 0.8rem; margin-top: 0.6rem; margin-bottom: 1.6rem; text-align: justify; }
 
 abbr { cursor: pointer; }
 
 img { display: inline-block; max-width: 100%; margin: 0 auto 0 auto; border-radius: 2px; }
+
+.container_bigimg { margin-top: 10px; margin-bottom: 10px; }
+
+.container_bigimg img { display: block; }
 
 table { margin-bottom: 1rem; width: 100%; border: 1px solid #e5e5e5; border-collapse: collapse; }
 

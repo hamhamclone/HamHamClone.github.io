@@ -70,6 +70,18 @@
 	color: #e1e11c;
 }
 
+.anshi {
+	color: #171f61;
+}
+
+.robin {
+	color: #65ccfa;
+}
+
+.griever {
+	color: #450069;
+}
+
 .onyxal {
 	animation-duration: 10s;
 	animation-name: onyxal_fade;
@@ -113,6 +125,10 @@ blockquote > .onyxal {
 	animation-timing-function: linear;
 }
 
+.shadowed .ei {
+	animation-name: dark-flash;
+}
+
 @keyframes eidolon-flash {
 	0%, 44%, 50%, 94%, 100%{
 		color: inherit;
@@ -125,6 +141,30 @@ blockquote > .onyxal {
 	}
 	95%{
 		color: white;
+		translate: 0 -3px;
+	}
+	99% {
+		color: inherit;
+		translate: 0 1px;
+	}
+	49% {
+		color: inherit;
+		translate: 0 -1px;
+	}
+}
+
+@keyframes dark-flash {
+	0%, 44%, 50%, 94%, 100%{
+		color: inherit;
+		translate: 0 0;
+	}
+
+	45%{
+		color: black;
+		translate: 0 3px;
+	}
+	95%{
+		color: black;
 		translate: 0 -3px;
 	}
 	99% {
@@ -154,6 +194,24 @@ body {
       	-ms-text-size-adjust: 100%;
 }
 
+body.shadowed {
+	color: #666;
+	animation: enshroud 0.5s normal forwards ease-in-out;
+}
+
+@keyframes enshroud {
+    from {
+		background-color: #fbfbfb;
+    }
+    to {
+		background-color: black;
+    }
+}
+
+.shadowed .container_post {
+	background-color: #050505;
+}
+
 .container {
   	max-width: 500px;
   	margin: auto;
@@ -166,10 +224,13 @@ body {
 	padding-right: 8ch;
 	padding-top: 4ch;
 	padding-bottom: 4ch;
-	border-left: 1px solid #e5e5e5;
-	border-right: 1px solid #e5e5e5;
+	border: 1px solid #e5e5e5;
 	background-color: white;
   	margin: auto;
+}
+
+.shadowed .container_post {
+	border: 1px solid #222;
 }
 
 a {
@@ -316,6 +377,10 @@ hr {
     margin-bottom: 2rem;
 }
 
+.shadowed hr {
+    border-bottom: 5px solid #222;	
+}
+
 strong {
   	color: inherit;
   	font-weight: 600;
@@ -329,6 +394,11 @@ blockquote {
 	padding: 0.5rem 0 0.5rem 0;
 	border: 1px solid #e5e5e5;
   	border-left: 1ch solid #e5e5e5;
+}
+
+.shadowed blockquote {
+	border: 1px solid #222;
+  	border-left: 1ch solid #222;
 }
 
 p:has(+blockquote) {
@@ -361,6 +431,10 @@ pre {
     padding: 1rem 0.2rem;
 }
 
+.shadowed pre, .shadowed code {
+	background-color: #111;
+}
+
 /* Formatting of the post description.
  */
 p.desc {
@@ -379,6 +453,15 @@ img {
   	max-width: 100%;
   	margin: 0 auto 0 auto;
   	border-radius: 2px;
+}
+
+.container_bigimg {
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+
+.container_bigimg img {
+	display: block;
 }
 
 table {
