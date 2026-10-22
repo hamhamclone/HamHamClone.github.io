@@ -13,5 +13,5 @@ The system that we are using is called cmy(k)! I will post the document here lat
 
 #### Content Warnings
 
-- suicide
+- implied suicide
 - mind control

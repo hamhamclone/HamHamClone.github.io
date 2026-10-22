@@ -32,6 +32,14 @@
 		url('{{ site.url }}/assets/fonts/ubuntu-sans.ttf');
 }
 
+@font-face {
+    font-family: "Chiller";
+	font-weight: normal;
+    src:
+		local('Chiller'),
+		url('{{ site.url }}/assets/fonts/chiller.ttf');
+}
+
 /* ====================== */
 
 .axel {
@@ -79,6 +87,8 @@
 }
 
 .griever {
+	font-family: 'Chiller';
+	font-size: 150%;
 	color: #450069;
 }
 
@@ -194,24 +204,53 @@ body {
       	-ms-text-size-adjust: 100%;
 }
 
-body.shadowed {
-	color: #666;
-	animation: enshroud 0.5s normal forwards ease-in-out;
+body.greyed {
+	animation: enshroud3 2.0s normal forwards ease-in-out;
 }
 
+@keyframes enshroud3 {
+    from {
+		background-color: #fbfbfb;
+    }
+    to {
+		background-color: #171f61;
+    }
+}
+
+body.shadowed {
+	color: #999;
+	animation: enshroud 2.0s normal forwards ease-in-out;
+}
 
 @keyframes enshroud {
     from {
-		background-color: #fbfbfb;
+		background-color: #171f61;
     }
     to {
 		background-color: black;
     }
 }
 
-@keyframes enshroud2 {
+.greyed .container_post {
+	animation: enshroud4 2.0s normal forwards ease-in-out;
+}
+
+@keyframes enshroud4 {
     from {
 		background-color: white;
+    }
+    to {
+		background-color: #eee;
+    }
+}
+
+.shadowed .container_post {
+	animation: enshroud2 2.0s normal forwards ease-in-out;
+}
+
+@keyframes enshroud2 {
+    from {
+		background-color: #877f91;
     }
     to {
 		background-color: #050505;
@@ -219,12 +258,6 @@ body.shadowed {
 }
 
 
-.shadowed .container_post {
-}
-
-.shadowed .container_post {
-	animation: enshroud2 0.5s normal forwards ease-in-out;
-}
 
 .container {
   	max-width: 500px;
