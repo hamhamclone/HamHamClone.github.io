@@ -9,8 +9,9 @@
     function onScroll() {
         var rect1 = greymarkElement.getBoundingClientRect();
         var rect2 = shadowmarkElement.getBoundingClientRect();
+        let height1 = rect1.bottom-rect1.top;
         
-        if (rect1.top < -900 && !document.body.classList.contains('shadowed')) {
+        if ((rect1.top+height1*0.25) < 0 && !document.body.classList.contains('shadowed')) {
             document.body.classList.add('greyed');
         }
         if (rect2.top < 0) {
